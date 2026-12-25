@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten Laps Ahead: tyre pace forecasts for every 2026 race</title>
+<meta name="description" content="Stop any 2026 Formula 1 race at any lap, see a forecast of each driver's next ten laps on the same tyres, then see what happened.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/b612-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Ten Laps Ahead</h1>
+  <p>Stop any 2026 race at any lap. The model has seen nothing after it, and says how fast each driver will go if they stay on the same tyres.</p>
+</header>
+
+<main>
+  <form class="controls" onsubmit="return false">
+    <label class="race">Race <select id="race"></select></label>
+    <div class="lap">
+      <label for="lap">Lap <output id="lapno" for="lap"></output></label>
+      <input id="lap" type="range" min="5" value="20">
+    </div>
+    <button id="play" type="button">Run the race</button>
+  </form>
+
+  <div class="wall">
+    <section class="driver" aria-labelledby="who">
+      <h2 id="who"></h2>
+      <p id="say" aria-live="polite"></p>
+      <div class="plot"><svg id="chart" role="img" aria-labelledby="who say"></svg><div id="tip" hidden></div></div>
+      <ul class="key">
+        <li><svg width="14" height="14"><circle cx="7" cy="7" r="4" class="k-seen"/></svg>Driven so far</li>
+        <li><svg width="26" height="14"><rect y="1" width="26" height="12" class="k-band"/><path d="M0 7h26" class="k-line"/></svg>Forecast, with the range expected 8 times in 10</li>
+        <li><svg width="14" height="14"><circle cx="7" cy="7" r="3.5" class="k-later"/></svg>What happened</li>
+        <li><svg width="26" height="14"><path d="M0 7h26" class="k-flat"/></svg>Simple guess: no change</li>
+        <li><svg width="14" height="14"><rect width="14" height="14" class="k-slow"/></svg>Safety car or red flag</li>
+      </ul>
+    </section>
+
+    <section class="tower" aria-label="Running order">
+      <table>
+        <thead><tr><th scope="col">Pos</th><th scope="col">Driver</th><th scope="col">Tyre</th><th scope="col">Last lap</th><th scope="col" id="ahead">In 10 laps</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p>Pick a driver to see their laps. The last column is how much slower (+) or faster (−) the forecast has them by then. "Wait" means too few clean laps on these tyres so far.</p>
+    </section>
+  </div>
+
+  <section class="proof">
+    <div>
+    <h2>Does it beat a simple guess?</h2>
+    <p id="verdict"></p>
+    <div class="scroll" tabindex="0"><table id="scores"></table></div>
+    <p>Average error in seconds, over every clean lap in 2026. The model learned from 2023 and 2024, was tuned on 2025, and was then scored on 2026: new cars, and two circuits with no earlier data.</p>
+    <h2>What it can't tell you</h2>
+    <p>A race in the dry is noisy. Traffic, battery use and a driver saving tyres move a lap by half a second, and no model of tyre age sees that coming. It is trained on laps where nothing went wrong, so it doesn't foresee safety cars, rain or mistakes. And it only learns from tyres that teams kept on: a set that was about to fall apart was usually changed first.</p>
+    </div>
+    <div>
+    <h2>Race by race</h2>
+    <div class="scroll" tabindex="0"><table id="races"></table></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://github.com/agreeablestructure95/ten-laps-ahead">Code and method</a> by Siddharth T. Selvan. <a href="https://agreeablestructure95.github.io/">More projects</a></p>
+  <p>Timing data from <a href="https://openf1.org">OpenF1</a>, CC BY-NC-SA 4.0. Not associated with Formula 1, the FIA or any team. F1 and FORMULA ONE are trademarks of Formula One Licensing B.V.</p>
+</footer>
+<script src="app.js" type="module"></script>
+</body>
+</html>

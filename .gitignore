@@ -1,3 +1,6 @@
 __pycache__/
-*.pyc
-.venv/
+.pytest_cache/
+*.pkl
+data/
+!web/data/
+node_modules/
